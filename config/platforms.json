@@ -1,0 +1,57 @@
+{
+  "jimeng": {
+    "platform_name": "即梦",
+    "aspect_ratio": "16:9",
+    "duration": "5s",
+    "parameter_suggestion": {
+      "模式": "视频生成-高质量",
+      "风格强度": "80%",
+      "镜头": "保持主体一致，弱化随机风格变化"
+    },
+    "extra_negative": ["低质量", "模糊", "变形", "随机画风"]
+  },
+  "keling": {
+    "platform_name": "可灵",
+    "aspect_ratio": "16:9",
+    "duration": "5s",
+    "parameter_suggestion": {
+      "模式": "高表现",
+      "运动幅度": "中等",
+      "一致性": "强调物理材质、光影方向和色彩温度一致"
+    },
+    "extra_negative": ["光影跳变", "材质漂移", "过曝", "运动模糊"]
+  },
+  "runway": {
+    "platform_name": "Runway",
+    "aspect_ratio": "16:9",
+    "duration": "5s",
+    "parameter_suggestion": {
+      "Model": "Gen-3/Gen-4 quality mode",
+      "Camera": "controlled cinematic motion",
+      "Style": "keep lighting, palette, texture, and rendering consistent"
+    },
+    "extra_negative": ["photorealistic mismatch", "washed out colors", "style drift", "low detail"]
+  },
+  "liblibai": {
+    "platform_name": "LiblibAI",
+    "aspect_ratio": "16:9",
+    "duration": "4s",
+    "parameter_suggestion": {
+      "采样": "DPM++ 2M Karras",
+      "CFG": "7-9",
+      "LoRA": "选择与参考图风格一致的国漫/三渲二/材质 LoRA"
+    },
+    "extra_negative": ["bad anatomy", "extra limbs", "lowres", "worst quality"]
+  },
+  "oiioii": {
+    "platform_name": "OiiOii",
+    "aspect_ratio": "9:16",
+    "duration": "6s",
+    "parameter_suggestion": {
+      "色彩鲜艳度": "锁定 75%",
+      "风格化强度": "0.7",
+      "一致性": "固定主色、阴影硬度和粒子氛围"
+    },
+    "extra_negative": ["过度写实", "色彩漂移", "风格弱化", "粗糙边缘"]
+  }
+}

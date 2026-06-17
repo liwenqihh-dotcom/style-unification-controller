@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StyleUnificationController</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #d8dee9;
+      --accent: #2563eb;
+      --accent-dark: #1749b3;
+      --ok: #047857;
+      --warn: #b45309;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      padding: 22px 28px 14px;
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 320px minmax(280px, 1fr) minmax(360px, 1.2fr);
+      gap: 18px;
+      padding: 18px;
+      min-height: calc(100vh - 86px);
+    }
+
+    section,
+    aside {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 7px;
+      color: #344054;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    input[type="text"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 11px;
+      font: inherit;
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: var(--accent);
+      color: #ffffff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-dark);
+    }
+
+    button.secondary {
+      background: #eef2ff;
+      color: #1d4ed8;
+      border: 1px solid #c7d2fe;
+    }
+
+    button.secondary:hover {
+      background: #dbeafe;
+    }
+
+    .primary-action {
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .preview {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 1px dashed #b6c0d4;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .status {
+      min-height: 22px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .swatch {
+      min-height: 64px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: end;
+      padding: 7px;
+      color: #ffffff;
+      font-size: 12px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .dna-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .dna-row {
+      border-bottom: 1px solid #eef1f6;
+      padding-bottom: 9px;
+    }
+
+    .dna-row strong {
+      display: block;
+      color: #475467;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      background: #f2f4f7;
+      color: #344054;
+      border: 1px solid #e4e7ec;
+      padding: 8px 10px;
+    }
+
+    .tab.active {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+
+    .prompt-block {
+      display: grid;
+      gap: 12px;
+    }
+
+    .prompt-text {
+      min-height: 180px;
+      padding: 12px;
+      white-space: pre-wrap;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta-item {
+      border: 1px solid #eef1f6;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fcfcfd;
+      font-size: 13px;
+    }
+
+    .empty {
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .consistency {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    .score {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ok);
+    }
+
+    @media (max-width: 1080px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>StyleUnificationController</h1>
+    <div class="subtitle">AI 视频风格 DNA 提取、五平台 Prompt 锁定与一致性检测</div>
+  </header>
+
+  <main>
+    <aside class="panel">
+      <h2>参考输入</h2>
+      <div id="preview" class="preview">选择参考图后预览</div>
+
+      <label for="styleName">风格名称</label>
+      <input id="styleName" type="text" value="未命名风格" />
+
+      <label for="imageFile">参考图</label>
+      <input id="imageFile" type="file" accept="image/*" />
+
+      <label for="styleDescription">风格描述</label>
+      <textarea id="styleDescription" placeholder="例如：冷色调，新国漫水墨渲染，电影级侧逆光，高对比，细腻皮肤纹理"></textarea>
+
+      <button id="extractBtn" class="primary-action">提取风格 DNA</button>
+      <div id="status" class="status"></div>
+
+      <div class="consistency">
+        <h2>一致性检测</h2>
+        <label for="targetFile">目标图</label>
+        <input id="targetFile" type="file" accept="image/*" />
+        <button id="checkBtn" class="primary-action secondary">检测相似度</button>
+        <div id="scoreBox" class="status"></div>
+      </div>
+    </aside>
+
+    <section class="panel">
+      <h2>风格 DNA</h2>
+      <div id="dnaView" class="empty">提取后展示色卡、关键词、光影、材质与负面锁定。</div>
+    </section>
+
+    <section class="panel">
+      <h2>平台 Prompt</h2>
+      <div id="promptView" class="empty">生成后可在五个平台 Tab 之间切换并一键复制。</div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      style: null,
+      prompts: [],
+      activePlatform: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function setStatus(message, isError = false) {
+      $("status").textContent = message;
+      $("status").style.color = isError ? "#b42318" : "#667085";
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    $("imageFile").addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const dataUrl = await fileToDataUrl(file);
+      $("preview").innerHTML = `<img src="${dataUrl}" alt="参考图预览">`;
+    });
+
+    $("extractBtn").addEventListener("click", async () => {
+      const file = $("imageFile").files[0];
+      const description = $("styleDescription").value.trim();
+      if (!file && !description) {
+        setStatus("请上传参考图或输入风格描述。", true);
+        return;
+      }
+
+      setStatus("正在提取风格 DNA...");
+      try {
+        let response;
+        if (file) {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("style_name", $("styleName").value.trim() || "未命名风格");
+          formData.append("style_description", description);
+          response = await fetch("/api/style/extract-upload", { method: "POST", body: formData });
+        } else {
+          response = await fetch("/api/style/extract", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              style_name: $("styleName").value.trim() || "未命名风格",
+              style_description: description,
+            }),
+          });
+        }
+
+        if (!response.ok) throw new Error(await response.text());
+        state.style = await response.json();
+        await loadPrompts(state.style.style_id);
+        renderDNA();
+        renderPrompts();
+        setStatus(`已生成 ${state.style.style_name}，ID：${state.style.style_id}`);
+      } catch (error) {
+        setStatus(`提取失败：${error.message}`, true);
+      }
+    });
+
+    async function loadPrompts(styleId) {
+      const response = await fetch(`/api/style/${styleId}/prompts`);
+      if (!response.ok) throw new Error(await response.text());
+      state.prompts = await response.json();
+      state.activePlatform = state.prompts[0]?.platform;
+    }
+
+    function renderDNA() {
+      const dna = state.style.visual_dna;
+      const swatches = dna.color_palette.map((color) => `<div class="swatch" style="background:${color}">${color}</div>`).join("");
+      const tags = dna.artistic_keywords.map((keyword) => `<span class="tag">${keyword}</span>`).join("");
+      $("dnaView").className = "";
+      $("dnaView").innerHTML = `
+        <div class="palette">${swatches}</div>
+        <div class="dna-grid">
+          ${row("色温", dna.color_temperature)}
+          ${row("饱和度", dna.saturation_level)}
+          ${row("对比", dna.contrast_ratio)}
+          ${row("光影", `${dna.lighting_style}，${dna.shadow_style}`)}
+          ${row("材质", dna.texture_quality)}
+          ${row("渲染", dna.rendering_engine)}
+          ${row("氛围粒子", dna.atmosphere_particles.join("，"))}
+          <div class="dna-row"><strong>关键词</strong><div class="tags">${tags}</div></div>
+          ${row("Reference Prompt", state.style.reference_prompt)}
+        </div>
+      `;
+    }
+
+    function row(label, value) {
+      return `<div class="dna-row"><strong>${label}</strong><span>${value || "无"}</span></div>`;
+    }
+
+    function renderPrompts() {
+      if (!state.prompts.length) return;
+      const active = state.prompts.find((prompt) => prompt.platform === state.activePlatform) || state.prompts[0];
+      const tabs = state.prompts.map((prompt) => {
+        const cls = prompt.platform === active.platform ? "tab active" : "tab";
+        return `<button class="${cls}" data-platform="${prompt.platform}">${prompt.platform_name}</button>`;
+      }).join("");
+      const params = Object.entries(active.parameter_suggestion)
+        .map(([key, value]) => `<div class="meta-item"><strong>${key}</strong><br>${value}</div>`)
+        .join("");
+
+      $("promptView").className = "";
+      $("promptView").innerHTML = `
+        <div class="tabs">${tabs}</div>
+        <div class="prompt-block">
+          <div class="prompt-text" id="positivePrompt">${active.positive_prompt}</div>
+          <button id="copyPositive">复制正向 Prompt</button>
+          <div class="prompt-text">${active.negative_prompt}</div>
+          <button id="copyNegative" class="secondary">复制负向 Prompt</button>
+          <div class="meta">
+            <div class="meta-item"><strong>画幅</strong><br>${active.aspect_ratio}</div>
+            <div class="meta-item"><strong>时长</strong><br>${active.duration}</div>
+            ${params}
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".tab").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.activePlatform = button.dataset.platform;
+          renderPrompts();
+        });
+      });
+      $("copyPositive").addEventListener("click", () => copyText(active.positive_prompt));
+      $("copyNegative").addEventListener("click", () => copyText(active.negative_prompt));
+    }
+
+    async function copyText(text) {
+      await navigator.clipboard.writeText(text);
+      setStatus("已复制到剪贴板。");
+    }
+
+    $("checkBtn").addEventListener("click", async () => {
+      if (!state.style) {
+        $("scoreBox").textContent = "请先提取参考风格。";
+        return;
+      }
+      const file = $("targetFile").files[0];
+      if (!file) {
+        $("scoreBox").textContent = "请选择目标图。";
+        return;
+      }
+
+      $("scoreBox").textContent = "正在检测...";
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        const response = await fetch("/api/style/check-consistency", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            reference_style_id: state.style.style_id,
+            target_image_base64: dataUrl,
+          }),
+        });
+        if (!response.ok) throw new Error(await response.text());
+        const result = await response.json();
+        $("scoreBox").innerHTML = `<div class="score">${Math.round(result.consistency_score * 100)}%</div>${result.suggestion}`;
+      } catch (error) {
+        $("scoreBox").textContent = `检测失败：${error.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

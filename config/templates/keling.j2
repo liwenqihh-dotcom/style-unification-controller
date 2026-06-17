@@ -1,0 +1,5 @@
+{{ style_name }} 风格锁定：
+保持 {{ visual_dna.rendering_engine }} 的统一渲染质感，材质为 {{ visual_dna.texture_quality }}。
+物理一致性要求：光源方向固定为 {{ visual_dna.lighting_style }}，阴影保持 {{ visual_dna.shadow_style }}。
+色彩系统：{{ visual_dna.color_temperature }}，{{ visual_dna.saturation_level }}，{{ visual_dna.contrast_ratio }}，主色 {{ visual_dna.color_palette | join(" / ") }}。
+镜头运动期间保持材质反射、皮肤质感、背景颗粒和氛围元素 {{ visual_dna.atmosphere_particles | join("、") }} 稳定一致。

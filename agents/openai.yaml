@@ -1,0 +1,7 @@
+interface:
+  display_name: "Style Unification Controller"
+  short_description: "生成多平台 AI 视频风格锁定 Prompt"
+  brand_color: "#2563EB"
+  default_prompt: "Use $style-unification-controller to extract style DNA from a reference image and generate platform-specific style-lock prompts."
+policy:
+  allow_implicit_invocation: true
